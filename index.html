@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="favicon.png">
+
+<title>Aniversário da Priscila</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:
+    radial-gradient(circle at top,#4b2d19 0%,#24160d 40%,#120b07 100%);
+    color:#2e2219;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    background:
+    radial-gradient(circle at top,
+    rgba(212,168,106,.25),
+    transparent 35%),
+    linear-gradient(180deg,#3b2415 0%,#1b120c 100%);
+    
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+}
+
+.card{
+    width:100%;
+    max-width:450px;
+    text-align:center;
+    color:white;
+
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(16px);
+
+    border-radius:35px;
+
+    padding:35px 25px;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.35);
+}
+
+.foto{
+    width:220px;
+    height:220px;
+    margin:auto;
+    border-radius:50%;
+    overflow:hidden;
+    border:4px solid rgba(255,255,255,.15);
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.foto{
+    position:relative;
+    transition:.4s;
+}
+
+.foto:hover{
+    transform:scale(1.03);
+}
+
+.foto img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.nome{
+    font-family:'Great Vibes',cursive;
+    font-size:4rem;
+    margin-top:25px;
+    color:#F5D6A3;
+}
+
+.titulo{
+    margin-top:10px;
+    font-size:1.5rem;
+    font-weight:600;
+}
+
+.sub{
+    margin-top:10px;
+    opacity:.9;
+}
+
+.info{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.info-box{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    padding:15px 20px;
+    border-radius:15px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+
+    background:linear-gradient(135deg,#E8C48E,#D4A86A);
+
+    color:#2e2219;
+
+    text-decoration:none;
+
+    padding:16px 34px;
+
+    border-radius:50px;
+
+    font-weight:700;
+
+    transition:.3s;
+
+    box-shadow:
+    0 10px 25px rgba(212,168,106,.35);
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:
+    0 15px 30px rgba(212,168,106,.45);
+}
+
+
+/* LOCAL */
+
+.local{
+    padding:70px 25px;
+    text-align:center;
+}
+
+.local h2{
+    font-size:2rem;
+    margin-bottom:15px;
+}
+
+.boteco{
+    font-size:1.3rem;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.endereco{
+    color:#666;
+    line-height:1.8;
+}
+
+.maps{
+    margin-top:25px;
+    display:inline-block;
+    text-decoration:none;
+    border:2px solid #3b2415;
+    color:#3b2415;
+    padding:14px 25px;
+    border-radius:50px;
+    font-weight:600;
+}
+
+/* MENSAGEM */
+
+.msg{
+    background:white;
+    padding:70px 25px;
+    text-align:center;
+}
+
+.msg p{
+    max-width:600px;
+    margin:auto;
+    font-size:1.1rem;
+    line-height:1.8;
+}
+
+.aviso{
+    padding:70px 25px;
+    background:#fffaf3;
+}
+
+.aviso-card{
+    max-width:700px;
+    margin:auto;
+
+    background:white;
+
+    border-left:6px solid #D4A86A;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.aviso-card h2{
+    margin-bottom:20px;
+    color:#3b2415;
+}
+
+.aviso-item{
+    margin-bottom:18px;
+    line-height:1.8;
+}
+
+.aviso-item strong{
+    color:#3b2415;
+}
+
+/* CONTAGEM */
+
+.contador{
+    padding:70px 20px;
+    text-align:center;
+}
+
+.contador h2{
+    margin-bottom:25px;
+}
+
+.timer{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.time-box{
+    width:95px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    color:white;
+
+    padding:18px;
+
+    border-radius:20px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.2);
+}
+
+.time-box span{
+    display:block;
+    font-size:2rem;
+    font-weight:700;
+}
+
+/* FOOTER */
+
+footer{
+    background:#24160d;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+/* MOBILE */
+
+@media(max-width:480px){
+
+.nome{
+    font-size:3rem;
+}
+
+.foto{
+    width:180px;
+    height:180px;
+}
+
+.titulo{
+    font-size:1.2rem;
+}
+.card,
+.time-box,
+.info-box,
+.btn{
+    animation:fade .8s ease;
+}
+
+@keyframes fade{
+
+from{
+    opacity:0;
+    transform:translateY(20px);
+}
+
+to{
+    opacity:1;
+    transform:translateY(0);
+}
+
+}
+
+}
+
+</style>
+</head>
+<body>
+
+    
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="card">
+
+<div class="foto">
+<img src="priscila.jpeg" alt="Priscila">
+</div>
+
+<h1 class="nome">Priscila</h1>
+
+<h2 class="titulo">
+🍻 Aniversário de Boteco 🍻
+</h2>
+
+<p class="sub">
+🍻 Bora brindar mais um ano de vida?<br>
+Confirme sua presença até quarta-feira.
+</p>
+
+<div class="info">
+
+    <div class="info-box">
+        📅 21/06/2026
+    </div>
+
+    <div class="info-box">
+        🕖 19:00
+    </div>
+
+    <div class="info-box">
+        💰 R$ 20
+    </div>
+
+</div>
+
+<a
+class="btn"
+href="https://wa.me/5515996035446?text=Olá!%20Confirmo%20minha%20presença%20no%20aniversário%20da%20Priscila.%20Estou%20ciente%20da%20entrada%20de%20R$20,00.">
+Confirmar Presença
+</a>
+
+</div>
+
+</section>
+
+<!-- LOCAL -->
+
+<section class="local">
+
+<h2>📍 Local</h2>
+
+<div class="boteco">
+Boteco do Nir
+</div>
+
+<p class="endereco">
+Av. Santos Dumont, 782<br>
+Jardim Ana Maria<br>
+Sorocaba - SP<br>
+18065-370
+</p>
+
+<a
+class="maps"
+target="_blank"
+href="https://maps.google.com/?q=Av.+Santos+Dumont,+782+Sorocaba">
+Abrir no Google Maps
+</a>
+
+</section>
+
+<!-- MENSAGEM -->
+
+<section class="msg">
+
+<p>
+🍺 Espero você para uma noite de boas conversas,
+muita risada, petiscos e comemoração.
+Sua presença vai tornar esse momento ainda mais especial!
+</p>
+
+</section>
+<section class="aviso">
+
+    <div class="aviso-card">
+
+        <h2>📢 Informações Importantes</h2>
+
+        <div class="aviso-item">
+            💰 <strong>Valor da entrada:</strong>
+                    <span style="font-size:1.4rem;color:#d4a86a;font-weight:700">
+                        R$ 20,00 por pessoa
+                    </span>
+        </div>
+
+        <div class="aviso-item">
+            ✅ <strong>Confirmação obrigatória até quarta-feira.</strong>
+            Preciso da confirmação antecipada para organizar a reserva e acomodar todos da melhor forma.
+        </div>
+
+        <div class="aviso-item">
+            🍻 Sua presença é muito importante para mim.
+            Caso não possa comparecer, peço que avise também pelo WhatsApp.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTAGEM -->
+
+<section class="contador">
+
+<h2>⏳ Falta pouco!</h2>
+
+<div class="timer">
+
+<div class="time-box">
+<span id="dias">0</span>
+Dias
+</div>
+
+<div class="time-box">
+<span id="horas">0</span>
+Horas
+</div>
+
+<div class="time-box">
+<span id="minutos">0</span>
+Min
+</div>
+
+<div class="time-box">
+<span id="segundos">0</span>
+Seg
+</div>
+
+</div>
+
+</section>
+
+<footer>
+🍻 Priscila • 21/06/2026 • 19:00
+</footer>
+
+<script>
+
+const destino = new Date("June 21, 2026 19:00:00").getTime();
+
+setInterval(() => {
+
+const agora = new Date().getTime();
+
+const distancia = destino - agora;
+
+const dias = Math.floor(distancia / (1000*60*60*24));
+
+const horas = Math.floor(
+(distancia % (1000*60*60*24))
+/
+(1000*60*60)
+);
+
+const minutos = Math.floor(
+(distancia % (1000*60*60))
+/
+(1000*60)
+);
+
+const segundos = Math.floor(
+(distancia % (1000*60))
+/
+1000
+);
+
+document.getElementById('dias').innerHTML = dias;
+document.getElementById('horas').innerHTML = horas;
+document.getElementById('minutos').innerHTML = minutos;
+document.getElementById('segundos').innerHTML = segundos;
+
+},1000);
+
+</script>
+
+</body>
+</html>
+
